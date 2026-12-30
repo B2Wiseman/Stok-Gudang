@@ -309,7 +309,7 @@ tbody tr:hover{background:#f9fcfa}
     </table>
     <div class="empty" id="historyEmpty" hidden>Tidak ada riwayat aktivitas.</div>
   </div>
-  <div class="footer"><span id="historyCount">0 aktivitas</span><span>Riwayat hanya-baca · tidak mengubah spreadsheet</span></div>
+  <div class="footer"><span id="historyCount">0 aktivitas</span><span>Riwayat hanya-baca · perubahan Qty Diterima dicatat di browser ini</span></div>
 </section>
 
 <section id="tablePage" class="panel hidden">
@@ -380,6 +380,8 @@ let loading=false;
 let charts={};
 let editing=null;
 let stockHistory=[];
+const LOCAL_HISTORY_KEY='stokGudangHanna_localHistory_v1';
+const PO_SNAPSHOT_KEY='stokGudangHanna_poSnapshot_v1';
 
 const $=id=>document.getElementById(id);
 
@@ -481,6 +483,7 @@ function fetchData(){
     }
 
     sheets=data.sheets;
+    trackPreOrderReceivedChanges(sheets);
     setConn(true,'Terhubung ke Google Spreadsheet');
     clearNotice();
 
@@ -895,13 +898,107 @@ function drawActivityChart(){
   });
 }
 
+function readLocalHistory(){
+  try{
+    const value=JSON.parse(localStorage.getItem(LOCAL_HISTORY_KEY)||'[]');
+    return Array.isArray(value)?value:[];
+  }catch(e){return [];}
+}
+
+function writeLocalHistory(rows){
+  try{
+    localStorage.setItem(LOCAL_HISTORY_KEY,JSON.stringify(rows.slice(-2000)));
+  }catch(e){
+    console.warn('Riwayat lokal tidak dapat disimpan pada browser ini.',e);
+  }
+}
+
+function trackPreOrderReceivedChanges(sheetsData){
+  const po=sheetsData?.PreOrder;
+  if(!po||!Array.isArray(po.headers)||!Array.isArray(po.rows))return;
+
+  const nameIndex=col(po.headers,[/^nama barang$/]);
+  const receivedIndex=col(po.headers,[/qty diterima/]);
+  const orderedIndex=col(po.headers,[/qty pesanan/]);
+  const dateIndex=col(po.headers,[/^tanggal/,/tgl/]);
+  if(nameIndex<0||receivedIndex<0)return;
+
+  const current={};
+  po.rows.forEach((row,i)=>{
+    const name=String(row[nameIndex]??'').trim();
+    if(!name)return;
+    const rowNumber=po.rowNumbers?.[i]??i;
+    const key=String(rowNumber)+'|'+norm(name);
+    current[key]={
+      name,
+      received:num(row[receivedIndex])??0,
+      ordered:orderedIndex>=0?(num(row[orderedIndex])??0):null,
+      date:dateIndex>=0?row[dateIndex]:'',
+      rowNumber
+    };
+  });
+
+  let previous={};
+  try{
+    previous=JSON.parse(localStorage.getItem(PO_SNAPSHOT_KEY)||'{}')||{};
+  }catch(e){previous={};}
+
+  // First visit establishes a baseline; only subsequent observed changes are recorded.
+  if(Object.keys(previous).length){
+    const history=readLocalHistory();
+    Object.keys(current).forEach(key=>{
+      const now=current[key];
+      const before=previous[key];
+      if(!before||Number(before.received)===Number(now.received))return;
+
+      const delta=Number(now.received)-Number(before.received);
+      history.push({
+        id:'po-received-'+key+'-'+Date.now(),
+        type:'Perubahan Qty Diterima',
+        name:now.name,
+        date:new Date().toISOString(),
+        timestamp:Date.now(),
+        quantity:delta,
+        oldQuantity:Number(before.received)||0,
+        newQuantity:Number(now.received)||0,
+        location:'PreOrder',
+        description:`Qty Diterima berubah dari ${fmt(before.received)} menjadi ${fmt(now.received)} pcs`+
+          (now.ordered!==null?` dari pesanan ${fmt(now.ordered)} pcs`:''),
+        source:'Terdeteksi di website'
+      });
+    });
+    writeLocalHistory(history);
+  }
+
+  try{localStorage.setItem(PO_SNAPSHOT_KEY,JSON.stringify(current));}catch(e){}
+}
+
+function mergeHistory(){
+  const local=readLocalHistory();
+  const combined=[...(Array.isArray(stockHistory)?stockHistory:[]),...local];
+  const seen=new Set();
+  stockHistory=combined.filter((item,index)=>{
+    const key=item.id||[
+      item.type,item.name,item.date||item.timestamp,item.quantity,
+      item.oldQuantity,item.newQuantity,item.source
+    ].join('|');
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+  }).sort((a,b)=>{
+    const da=historyDate(a.date||a.timestamp)?.getTime()||0;
+    const db=historyDate(b.date||b.timestamp)?.getTime()||0;
+    return db-da;
+  });
+}
+
 function fetchHistory(){
   jsonp(API_URL+'?action=history',data=>{
     if(!data||!data.success)return;
 
     stockHistory=Array.isArray(data.history)
       ?data.history:[];
-
+    mergeHistory();
     renderHistory();
   });
 }
@@ -935,7 +1032,9 @@ function renderHistory(){
   }
 
   const rows=stockHistory.filter(item=>{
-    const nameMatch=!q||norm(item.name).includes(q);
+    const searchable=[item.name,item.description,item.location,item.source,item.type]
+      .map(norm).join(' ');
+    const nameMatch=!q||searchable.includes(q);
     const typeMatch=!type||item.type===type;
     const date=historyDate(item.date||item.timestamp);
 
@@ -943,6 +1042,10 @@ function renderHistory(){
       (date&&date>=start&&date<=now);
 
     return nameMatch&&typeMatch&&dateMatch;
+  }).sort((a,b)=>{
+    const da=historyDate(a.date||a.timestamp)?.getTime()||0;
+    const db=historyDate(b.date||b.timestamp)?.getTime()||0;
+    return db-da;
   });
 
   $('historyBody').innerHTML=rows.map(item=>{
@@ -1382,7 +1485,7 @@ $('nav').addEventListener('click',e=>{
   if(!b)return;
 
   if(b.dataset.page){
-    showPage('overview');
+    showPage(b.dataset.page);
   }else if(b.dataset.sheet){
     showPage('table',b.dataset.sheet);
   }

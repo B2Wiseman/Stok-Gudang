@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,36 +9,200 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
-:root{--deep:#073f40;--teal:#086b68;--teal2:#0d827c;--mint:#e5f4ef;--paper:#f4f8f6;--white:#fff;--ink:#173d3b;--muted:#819692;--line:#e5eeea;--shadow:0 8px 24px rgba(7,63,64,.055);--yellow:#fff2c9;--yellowText:#a87513;--red:#fde9e8;--redText:#b24c46}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}
-.app{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr)}.sidebar{background:var(--deep);color:#d8eeea;padding:25px 16px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brandmark{width:39px;height:39px;border-radius:12px;background:#bce9dc;color:var(--deep);display:grid;place-items:center;font:700 20px 'Space Grotesk'}.brand strong{font:700 16px 'Space Grotesk';letter-spacing:.4px}.brand small{display:block;color:#91b9b2;font-size:9px;letter-spacing:1.8px;margin-top:3px}.navlabel{font-size:9px;letter-spacing:2px;color:#83aaa4;padding:0 12px;margin-bottom:10px}.nav{display:grid;gap:5px}.nav button{width:100%;border:0;background:transparent;color:#b7d3ce;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:11px;font-size:12px;cursor:pointer}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}.nav .ico{width:19px;text-align:center;font-size:15px}.sidebottom{margin-top:auto;border-top:1px solid #ffffff20;padding:16px 9px 0;color:#8fb8b0;font-size:10px;line-height:1.9}
-.main{padding:28px 32px 42px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--teal2);font-weight:700}.topbar h1{font:700 26px 'Space Grotesk';margin:5px 0 0;color:var(--deep)}.top-actions{display:flex;align-items:center;gap:10px}.sync{border:1px solid var(--line);background:white;color:var(--teal);padding:10px 14px;border-radius:11px;cursor:pointer}.sync:hover{background:var(--mint)}.sync:disabled{opacity:.6;cursor:wait}.profile{width:37px;height:37px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teal);font-weight:700}
-.connection{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:17px;color:var(--muted);font-size:11px}.connection-left{display:flex;align-items:center;gap:8px}.pulse{width:7px;height:7px;border-radius:50%;background:#27a47d}.connection.offline .pulse{background:#d36b62}.notice{display:none;background:#fff4df;border:1px solid #f0d9a8;color:#805b19;border-radius:11px;padding:11px 14px;margin-bottom:15px;font-size:12px;line-height:1.6}.notice.show{display:block}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.statlabel{font-size:10px;color:var(--muted)}.statvalue{font:700 25px 'Space Grotesk';color:var(--deep);margin-top:8px}.statfoot{font-size:10px;color:var(--muted);margin-top:4px}
-.panel{margin-bottom:17px;overflow:hidden}.panelhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px}.panelhead h2{font:600 15px 'Space Grotesk';margin:0;color:var(--deep)}.sub{font-size:10px;color:var(--muted);margin-top:4px}.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.dash-card{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.dash-card .panelhead{padding:15px 17px}.dash-content{padding:14px 17px}.rank-list{display:grid;gap:11px}.rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.rank-name{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-meta{font-size:10px;color:var(--muted);margin-top:3px}.rank-value{font:700 13px 'Space Grotesk';color:var(--deep)}.rank-bar{height:6px;background:#edf4f1;border-radius:9px;margin-top:6px;overflow:hidden}.rank-bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#9bd8c4,#0d827c)}.pill{display:inline-flex;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#e6f5ed;color:#26734f}.pill.low{background:var(--yellow);color:var(--yellowText)}.pill.zero{background:var(--red);color:var(--redText)}.pill.pending{background:#e9f1ff;color:#45699d}.chart-wrap{height:220px;position:relative}.po-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid #edf3f1}.po-row:last-child{border:0}.po-name{font-size:11px;font-weight:700}.po-detail{font-size:10px;color:var(--muted);margin-top:4px}.empty{padding:25px 12px;text-align:center;color:var(--muted);font-size:11px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search,.control,.field{border:1px solid var(--line);background:#fbfdfc;border-radius:9px;padding:9px 11px;color:var(--ink);outline:none;font-size:11px}.search{min-width:210px}.control{max-width:170px}.smallbtn{border:0;border-radius:9px;background:var(--teal);color:white;padding:9px 12px;cursor:pointer;font-size:10px;font-weight:700}.smallbtn.secondary{background:#eaf4f0;color:var(--teal)}.tablewrap{width:100%;overflow:auto;max-height:620px}table{width:100%;border-collapse:collapse;white-space:nowrap}.note-cell{white-space:normal!important;width:280px;min-width:220px;max-width:360px;overflow-wrap:anywhere;word-break:normal;line-height:1.55;vertical-align:top}.note-cell .note-text{white-space:normal;overflow-wrap:anywhere;word-break:break-word}th{background:#f6faf8;color:#718c87;font-size:9px;text-transform:uppercase;letter-spacing:.8px;text-align:left;padding:12px 15px;position:sticky;top:0;z-index:2}td{padding:12px 15px;border-top:1px solid #edf3f1;font-size:11px;color:#315452}tbody tr:hover{background:#f9fcfa}.status{display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;background:#e6f5ed;color:#26734f;font-size:10px;font-weight:700}.status.low{background:var(--yellow);color:var(--yellowText)}.status.zero{background:var(--red);color:var(--redText)}.number{font-variant-numeric:tabular-nums}.footer{display:flex;justify-content:space-between;gap:12px;padding:12px 17px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}.hidden{display:none!important}.row-actions{display:flex;gap:5px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 8px;cursor:pointer;color:var(--teal);font-size:10px}
-.modal-backdrop{position:fixed;inset:0;background:#062e2dbb;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal-backdrop.show{display:flex}.modal{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:17px;box-shadow:0 20px 60px #001e1e55}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font:700 17px 'Space Grotesk';color:var(--deep)}.modal-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-field{display:grid;gap:5px}.form-field.full{grid-column:1/-1}.form-field label{font-size:10px;color:var(--muted);font-weight:700}.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid var(--line);background:#fbfdfc;border-radius:9px;padding:10px;font-size:12px;color:var(--ink)}.readonly-note{grid-column:1/-1;background:#fff8e8;color:#8a681e;border-radius:9px;padding:10px;font-size:10px;line-height:1.5}.modal-actions{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
-@media(max-width:1050px){.app{grid-template-columns:205px minmax(0,1fr)}.main{padding:23px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.app{display:block}.sidebar{padding:13px;gap:12px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px 10px;font-size:10px;width:auto}.main{padding:17px 12px 28px}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.stats{gap:8px}.stat{padding:13px}.statvalue{font-size:22px}.dashboard-grid{grid-template-columns:1fr}.panelhead{align-items:flex-start;flex-direction:column}.toolbar{width:100%}.search{width:100%;min-width:0}.control{flex:1;max-width:none}.top-actions{gap:6px}.sync{padding:9px;font-size:10px}.connection{align-items:flex-start;flex-direction:column}.modal-body{grid-template-columns:1fr}}
+:root{
+  --deep:#073f40;--teal:#086b68;--teal2:#0d827c;
+  --mint:#e5f4ef;--paper:#f4f8f6;--white:#fff;
+  --ink:#173d3b;--muted:#819692;--line:#e5eeea;
+  --shadow:0 5px 16px rgba(7,63,64,.045);
+  --yellow:#fff2c9;--yellowText:#a87513;
+  --red:#fde9e8;--redText:#b24c46;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}
+button,input,select,textarea{font:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}
+.sidebar{background:var(--deep);color:#d8eeea;padding:22px 15px;display:flex;flex-direction:column;gap:27px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}
+.brandmark{width:44px;height:44px;min-width:44px;border-radius:12px;background:linear-gradient(145deg,#d5f5e9,#a6dfce);color:var(--deep);display:grid;place-items:center;font:700 14px 'Space Grotesk';letter-spacing:.5px;border:1px solid #ffffff55;box-shadow:0 4px 12px #001f1d30}
+.brand strong{font:700 16px 'Space Grotesk';letter-spacing:.4px}
+.brand small{display:block;color:#91b9b2;font-size:9px;letter-spacing:1.8px;margin-top:3px}
+.navlabel{font-size:9px;letter-spacing:2px;color:#83aaa4;padding:0 12px;margin-bottom:10px}
+.nav{display:grid;gap:5px}
+.nav button{width:100%;border:0;background:transparent;color:#b7d3ce;text-align:left;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:11px;font-size:12px;cursor:pointer}
+.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}
+.nav .ico{width:19px;text-align:center;font-size:15px}
+.sidebottom{margin-top:auto;border-top:1px solid #ffffff20;padding:16px 9px 0;color:#8fb8b0;font-size:10px;line-height:1.9}
+.main{padding:18px 25px 28px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:var(--teal2);font-weight:700}
+.topbar h1{font:700 25px 'Space Grotesk';margin:5px 0 0;color:var(--deep)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.sync{border:1px solid var(--line);background:white;color:var(--teal);padding:9px 13px;border-radius:10px;cursor:pointer;font-size:11px}
+.sync:hover{background:var(--mint)}
+.sync:disabled{opacity:.6;cursor:wait}
+.profile{width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:var(--teal);font-weight:700}
+.connection{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 12px;margin-bottom:12px;color:var(--muted);font-size:10px}
+.connection-left{display:flex;align-items:center;gap:8px}
+.pulse{width:7px;height:7px;border-radius:50%;background:#27a47d}
+.connection.offline .pulse{background:#d36b62}
+.notice{display:none;background:#fff4df;border:1px solid #f0d9a8;color:#805b19;border-radius:11px;padding:11px 14px;margin-bottom:12px;font-size:12px;line-height:1.6}
+.notice.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:11px}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
+.stat{padding:11px 14px}
+.statlabel{font-size:10px;color:var(--muted)}
+.statvalue{font:700 21px 'Space Grotesk';color:var(--deep);margin-top:4px}
+.statfoot{font-size:9px;color:var(--muted);margin-top:3px}
+.panel{margin-bottom:14px;overflow:hidden}
+.panelhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panelhead h2{font:600 14px 'Space Grotesk';margin:0;color:var(--deep)}
+.sub{font-size:10px;color:var(--muted);margin-top:4px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.dash-card{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.dash-card .panelhead{padding:10px 12px}
+.dash-card .panelhead h2{font-size:13px}
+.dash-content{padding:10px 12px}
+.dashboard-grid>.dash-card:nth-child(-n+3){grid-column:span 2}
+.dashboard-grid>.dash-card:nth-child(4){grid-column:span 3}
+.dashboard-grid>.dash-card:nth-child(5),.dashboard-grid>.dash-card:nth-child(6){grid-column:span 3}
+.dashboard-grid>.dash-card:nth-child(n+7){grid-column:1/-1}
+.rank-scroll{max-height:126px;overflow-y:auto;padding-right:4px}
+.rank-list{display:grid;gap:8px}
+.rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.rank-name{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-meta{font-size:9px;color:var(--muted);margin-top:3px}
+.rank-value{font:700 12px 'Space Grotesk';color:var(--deep)}
+.rank-bar{height:5px;background:#edf4f1;border-radius:9px;margin-top:5px;overflow:hidden}
+.rank-bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#9bd8c4,#0d827c)}
+.pill{display:inline-flex;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:700;background:#e6f5ed;color:#26734f}
+.pill.low{background:var(--yellow);color:var(--yellowText)}
+.pill.zero{background:var(--red);color:var(--redText)}
+.pill.pending{background:#e9f1ff;color:#45699d}
+.chart-pair{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px}
+.chart-wrap{height:145px;position:relative}
+.chart-wrap.small{height:125px}
+.chart-filter{max-width:120px;padding:7px 9px;font-size:10px}
+.po-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid #edf3f1}
+.po-row:last-child{border:0}
+.po-name{font-size:11px;font-weight:700}
+.po-detail{font-size:10px;color:var(--muted);margin-top:4px}
+.empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:11px}
+.toolbar,.history-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.search,.control,.field{border:1px solid var(--line);background:#fbfdfc;border-radius:9px;padding:8px 10px;color:var(--ink);outline:none;font-size:11px}
+.search{min-width:190px}
+.control{max-width:165px}
+.smallbtn{border:0;border-radius:9px;background:var(--teal);color:white;padding:9px 12px;cursor:pointer;font-size:10px;font-weight:700}
+.smallbtn.secondary{background:#eaf4f0;color:var(--teal)}
+.tablewrap{width:100%;overflow:auto;max-height:620px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{background:#f6faf8;color:#718c87;font-size:9px;text-transform:uppercase;letter-spacing:.8px;text-align:left;padding:11px 13px;position:sticky;top:0;z-index:2}
+td{padding:11px 13px;border-top:1px solid #edf3f1;font-size:11px;color:#315452}
+tbody tr:hover{background:#f9fcfa}
+.note-cell{white-space:normal!important;width:260px;min-width:200px;max-width:350px;overflow-wrap:anywhere;line-height:1.5;vertical-align:top}
+.note-text{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.status{display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;background:#e6f5ed;color:#26734f;font-size:10px;font-weight:700}
+.status.low{background:var(--yellow);color:var(--yellowText)}
+.status.zero{background:var(--red);color:var(--redText)}
+.number{font-variant-numeric:tabular-nums}
+.footer{display:flex;justify-content:space-between;gap:12px;padding:11px 15px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+.row-actions{display:flex;gap:5px}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 8px;cursor:pointer;color:var(--teal);font-size:10px}
+.history-table{max-height:330px}
+.history-type{display:inline-flex;border-radius:20px;padding:4px 8px;background:#e6f5ed;color:#26734f;font-size:9px;font-weight:700}
+.history-type.out{background:var(--yellow);color:var(--yellowText)}
+.history-type.po{background:#e9f1ff;color:#45699d}
+.modal-backdrop{position:fixed;inset:0;background:#062e2dbb;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:17px;box-shadow:0 20px 60px #001e1e55}
+.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{margin:0;font:700 17px 'Space Grotesk';color:var(--deep)}
+.modal-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field{display:grid;gap:5px}
+.form-field label{font-size:10px;color:var(--muted);font-weight:700}
+.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid var(--line);background:#fbfdfc;border-radius:9px;padding:10px;font-size:12px;color:var(--ink)}
+.readonly-note{grid-column:1/-1;background:#fff8e8;color:#8a681e;border-radius:9px;padding:10px;font-size:10px;line-height:1.5}
+.modal-actions{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:1050px){
+  .app{grid-template-columns:200px minmax(0,1fr)}
+  .main{padding:17px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboard-grid>.dash-card:nth-child(n){grid-column:auto}
+  .dashboard-grid>.dash-card:nth-child(n+7){grid-column:1/-1}
+}
+@media(max-width:700px){
+  .app{display:block}
+  .sidebar{padding:12px;gap:12px}
+  .navlabel,.sidebottom{display:none}
+  .nav{display:flex;overflow-x:auto}
+  .nav button{white-space:nowrap;padding:9px 10px;font-size:10px;width:auto}
+  .main{padding:15px 11px 25px}
+  .topbar{align-items:flex-start}
+  .topbar h1{font-size:21px}
+  .stats{gap:7px}
+  .stat{padding:11px}
+  .statvalue{font-size:20px}
+  .dashboard-grid{grid-template-columns:1fr}
+  .dashboard-grid>.dash-card:nth-child(n){grid-column:auto}
+  .chart-pair{grid-template-columns:1fr}
+  .chart-wrap{height:180px}
+  .panelhead{align-items:flex-start;flex-direction:column}
+  .toolbar,.history-toolbar{width:100%}
+  .search{width:100%;min-width:0}
+  .control{flex:1;max-width:none}
+  .top-actions{gap:6px}
+  .sync{padding:8px;font-size:10px}
+  .connection{align-items:flex-start;flex-direction:column}
+  .modal-body{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brandmark">B2W</div><div><strong>INVENTORY</strong><small>STOCK SPAREPART</small></div></div>
-  <div><div class="navlabel">WORKSPACE</div><nav class="nav" id="nav">
-    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
-    <button data-sheet="Master Stok"><span class="ico">▤</span>Data Inventaris</button>
-    <button data-sheet="Stok Masuk"><span class="ico">↓</span>Stok Masuk</button>
-    <button data-sheet="Stok Keluar"><span class="ico">↑</span>Stok Keluar</button>
-    <button data-sheet="Fast Moving"><span class="ico">↗</span>Fast Moving</button>
-    <button data-sheet="PreOrder"><span class="ico">◷</span>PreOrder</button>
-    <button data-sheet="PreOrder Masuk"><span class="ico">✓</span>PreOrder Masuk</button>
-  </nav></div>
-  <div class="sidebottom">B2Wiseman<br><span id="sideStatus">● Menghubungkan...</span></div>
+  <div class="brand">
+    <div class="brandmark">B2W</div>
+    <div><strong>INVENTORY</strong><small>STOCK SPAREPART</small></div>
+  </div>
+
+  <div>
+    <div class="navlabel">WORKSPACE</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+      <button data-sheet="Master Stok"><span class="ico">▤</span>Data Inventaris</button>
+      <button data-sheet="Stok Masuk"><span class="ico">↓</span>Stok Masuk</button>
+      <button data-sheet="Stok Keluar"><span class="ico">↑</span>Stok Keluar</button>
+      <button data-sheet="Fast Moving"><span class="ico">↗</span>Fast Moving</button>
+      <button data-sheet="PreOrder"><span class="ico">◷</span>PreOrder</button>
+      <button data-sheet="PreOrder Masuk"><span class="ico">✓</span>PreOrder Masuk</button>
+    </nav>
+  </div>
+
+  <div class="sidebottom">
+    B2Wiseman<br><span id="sideStatus">● Menghubungkan...</span>
+  </div>
 </aside>
+
 <main class="main">
-<header class="topbar"><div><div class="eyebrow">STOCK MANAGEMENT / INVENTORY</div><h1 id="pageTitle">Inventory Overview</h1></div><div class="top-actions"><button class="sync" id="refresh">↻ Refresh Data</button><div class="profile">BW</div></div></header>
-<div class="connection" id="connection"><div class="connection-left"><span class="pulse"></span><span id="connectionText">Menghubungkan ke Google Spreadsheet...</span></div><small id="updated">Belum diperbarui</small></div>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">STOCK MANAGEMENT / INVENTORY</div>
+    <h1 id="pageTitle">Inventory Overview</h1>
+  </div>
+  <div class="top-actions">
+    <button class="sync" id="refresh">↻ Refresh Data</button>
+    <div class="profile">BW</div>
+  </div>
+</header>
+
+<div class="connection" id="connection">
+  <div class="connection-left"><span class="pulse"></span><span id="connectionText">Menghubungkan ke Google Spreadsheet...</span></div>
+  <small id="updated">Belum diperbarui</small>
+</div>
 <div class="notice" id="notice"></div>
 
 <section id="overviewPage">
@@ -47,169 +212,1202 @@
     <div class="stat"><div class="statlabel">Stok Kosong</div><div class="statvalue" id="zeroStock">—</div><div class="statfoot">Barang dengan stok 0</div></div>
     <div class="stat"><div class="statlabel">Hampir Habis</div><div class="statvalue" id="lowStock">—</div><div class="statfoot">Mengikuti status Master Stok</div></div>
   </section>
+
   <div class="dashboard-grid">
-    <section class="dash-card"><div class="panelhead"><div><h2>Stok Terbanyak</h2><div class="sub">3 barang dengan jumlah stok tertinggi</div></div></div><div class="dash-content" id="topStock"></div></section>
-    <section class="dash-card"><div class="panelhead"><div><h2>Stok Menipis</h2><div class="sub">3 barang berstatus hampir habis</div></div></div><div class="dash-content" id="lowList"></div></section>
-    <section class="dash-card"><div class="panelhead"><div><h2>Stok Habis</h2><div class="sub">3 barang dengan stok kosong</div></div></div><div class="dash-content" id="zeroList"></div></section>
-    <section class="dash-card"><div class="panelhead"><div><h2>Fast Moving</h2><div class="sub" id="fastSubtitle">3 barang dengan frekuensi masuk dan keluar tertinggi</div></div><select class="control" id="fastPeriod" aria-label="Periode Fast Moving"><option value="1">1 bulan terakhir</option><option value="2">2 bulan terakhir</option><option value="3">3 bulan terakhir</option><option value="all" selected>Semua tanggal sebelumnya</option></select></div><div class="dash-content" id="fastList"></div></section>
-    <section class="dash-card"><div class="panelhead"><div><h2>Komposisi Persediaan</h2><div class="sub">Distribusi status stok barang</div></div></div><div class="dash-content"><div class="chart-wrap"><canvas id="stockChart"></canvas></div></div></section>
-    <section class="dash-card"><div class="panelhead"><div><h2>Aktivitas Stok</h2><div class="sub">Total kuantitas masuk dan keluar</div></div></div><div class="dash-content"><div class="chart-wrap"><canvas id="movementChart"></canvas></div></div></section>
-    <section class="dash-card" style="grid-column:1/-1"><div class="panelhead"><div><h2>PO Dalam Proses</h2><div class="sub">Daftar pemesanan yang belum selesai</div></div><span class="pill pending" id="poCount">0 PO aktif</span></div><div class="dash-content" id="poList"></div></section>
+    <section class="dash-card">
+      <div class="panelhead"><div><h2>Stok Terbanyak</h2><div class="sub">Daftar barang dengan stok tertinggi</div></div></div>
+      <div class="dash-content" id="topStock"></div>
+    </section>
+
+    <section class="dash-card">
+      <div class="panelhead"><div><h2>Stok Menipis</h2><div class="sub">Barang berstatus hampir habis</div></div></div>
+      <div class="dash-content" id="lowList"></div>
+    </section>
+
+    <section class="dash-card">
+      <div class="panelhead"><div><h2>Stok Habis</h2><div class="sub">Barang dengan stok kosong</div></div></div>
+      <div class="dash-content" id="zeroList"></div>
+    </section>
+
+    <section class="dash-card">
+      <div class="panelhead">
+        <div><h2>Fast Moving</h2><div class="sub" id="fastSubtitle">Aktivitas transaksi tertinggi</div></div>
+        <select class="control" id="fastPeriod" aria-label="Periode Fast Moving">
+          <option value="1">1 bulan terakhir</option>
+          <option value="2">2 bulan terakhir</option>
+          <option value="3">3 bulan terakhir</option>
+          <option value="all" selected>Semua tanggal sebelumnya</option>
+        </select>
+      </div>
+      <div class="dash-content" id="fastList"></div>
+    </section>
+
+    <div class="chart-pair">
+      <section class="dash-card">
+        <div class="panelhead"><div><h2>Komposisi Persediaan</h2><div class="sub">Distribusi status stok barang</div></div></div>
+        <div class="dash-content"><div class="chart-wrap small"><canvas id="stockChart"></canvas></div></div>
+      </section>
+
+      <section class="dash-card">
+        <div class="panelhead">
+          <div><h2>Aktivitas Stok</h2><div class="sub">Kuantitas stok masuk dan keluar</div></div>
+          <select class="control chart-filter" id="activityPeriod">
+            <option value="week">1 Minggu</option>
+            <option value="month">1 Bulan</option>
+            <option value="all">Semua</option>
+          </select>
+        </div>
+        <div class="dash-content"><div class="chart-wrap"><canvas id="movementChart"></canvas></div></div>
+      </section>
+    </div>
+
+    <section class="dash-card">
+      <div class="panelhead">
+        <div><h2>PO Dalam Proses</h2><div class="sub">Daftar pemesanan yang belum selesai</div></div>
+        <span class="pill pending" id="poCount">0 PO aktif</span>
+      </div>
+      <div class="dash-content" id="poList"></div>
+    </section>
+
+    <section class="dash-card">
+      <div class="panelhead">
+        <div><h2>Riwayat Aktivitas Stok</h2><div class="sub">Aktivitas transaksi dan perubahan Qty Diterima</div></div>
+        <div class="history-toolbar">
+          <input class="search" id="historySearch" type="search" placeholder="Cari nama barang...">
+          <select class="control" id="historyType">
+            <option value="">Semua aktivitas</option>
+            <option value="Stok Masuk">Stok Masuk</option>
+            <option value="Stok Keluar">Stok Keluar</option>
+            <option value="PreOrder Masuk">PreOrder Masuk</option>
+            <option value="Perubahan Qty Diterima">Perubahan Qty Diterima</option>
+          </select>
+          <select class="control" id="historyPeriod">
+            <option value="all">Semua tanggal</option>
+            <option value="week">7 hari terakhir</option>
+            <option value="month">1 bulan terakhir</option>
+          </select>
+        </div>
+      </div>
+      <div class="tablewrap history-table">
+        <table>
+          <thead><tr><th>Tanggal</th><th>Jenis Aktivitas</th><th>Nama Barang</th><th>Jumlah / Perubahan</th><th>Lokasi</th><th>Keterangan</th><th>Sumber</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <div class="empty" id="historyEmpty" hidden>Tidak ada riwayat aktivitas.</div>
+      </div>
+      <div class="footer"><span id="historyCount">0 aktivitas</span><span>Riwayat hanya-baca</span></div>
+    </section>
   </div>
 </section>
 
 <section id="tablePage" class="panel hidden">
-  <div class="panelhead"><div><h2 id="tableTitle">Data Inventaris</h2><div class="sub" id="tableSub">Menunggu koneksi spreadsheet...</div></div>
-    <div class="toolbar"><input class="search" id="search" type="search" placeholder="Cari data..."><select class="control" id="statusFilter"><option value="">Semua status</option></select><select class="control" id="sortBy"><option value="">Urutkan: Default</option></select><select class="control" id="sortDir"><option value="asc">Naik</option><option value="desc">Turun</option></select><button class="smallbtn" id="addBtn">+ Tambah</button><button class="smallbtn secondary" id="csv">↓ Export CSV</button></div>
+  <div class="panelhead">
+    <div><h2 id="tableTitle">Data Inventaris</h2><div class="sub" id="tableSub">Menunggu koneksi spreadsheet...</div></div>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="Cari data...">
+      <select class="control" id="statusFilter"><option value="">Semua status</option></select>
+      <select class="control" id="sortBy"><option value="">Urutkan: Default</option></select>
+      <select class="control" id="sortDir"><option value="asc">Naik</option><option value="desc">Turun</option></select>
+      <button class="smallbtn" id="addBtn">+ Tambah</button>
+      <button class="smallbtn secondary" id="csv">↓ Export CSV</button>
+    </div>
   </div>
-  <div class="tablewrap"><table id="dataTable" hidden><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table><div class="empty" id="loading">Menghubungkan ke Google Spreadsheet...</div><div class="empty" id="empty" hidden>Tidak ada data yang cocok.</div></div>
+  <div class="tablewrap">
+    <table id="dataTable" hidden><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
+    <div class="empty" id="loading">Menghubungkan ke Google Spreadsheet...</div>
+    <div class="empty" id="empty" hidden>Tidak ada data yang cocok.</div>
+  </div>
   <div class="footer"><span id="countInfo">Menunggu data...</span><span id="sheetUpdated">—</span></div>
 </section>
-</main></div>
+</main>
+</div>
 
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Tambah Data</h3><button class="iconbtn" id="closeModal">✕</button></div><div class="modal-body" id="modalBody"></div><div class="modal-actions"><button class="smallbtn secondary" id="cancelModal">Batal</button><button class="smallbtn" id="saveModal">Simpan ke Spreadsheet</button></div></div></div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">Tambah Data</h3><button class="iconbtn" id="closeModal">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="smallbtn secondary" id="cancelModal">Batal</button>
+      <button class="smallbtn" id="saveModal">Simpan ke Spreadsheet</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbySQjblas80LwGGOuqWGv_Ie9DEfFb2G7-es9Bsq5JKfw4HWZERj978ECAcZLRVyfnjMA/exec';
 const SYNC_INTERVAL=300000;
-const SHEET_ORDER=['Master Stok','Stok Masuk','Stok Keluar','PreOrder','PreOrder Masuk','Fast Moving'];
-const TITLES={'Master Stok':'Data Inventaris','Stok Masuk':'Riwayat Stok Masuk','Stok Keluar':'Riwayat Stok Keluar','PreOrder':'Data PreOrder','PreOrder Masuk':'PreOrder Masuk','Fast Moving':'Fast Moving'};
-const EDITABLE={'Master Stok':[0,3],'Stok Masuk':[0,1,3,5],'Stok Keluar':[0,1,3,5],'PreOrder':[0,1,2,3,4,5,8,9]};
+
+const SHEET_ORDER=[
+  'Master Stok','Stok Masuk','Stok Keluar',
+  'PreOrder','PreOrder Masuk','Fast Moving'
+];
+
+const TITLES={
+  'Master Stok':'Data Inventaris',
+  'Stok Masuk':'Riwayat Stok Masuk',
+  'Stok Keluar':'Riwayat Stok Keluar',
+  'PreOrder':'Data PreOrder',
+  'PreOrder Masuk':'PreOrder Masuk',
+  'Fast Moving':'Fast Moving'
+};
+
+const EDITABLE={
+  'Master Stok':[0,3],
+  'Stok Masuk':[0,1,3,5],
+  'Stok Keluar':[0,1,3,5],
+  'PreOrder':[0,1,2,3,4,5,8,9]
+};
+
 const READONLY_SHEETS=['PreOrder Masuk','Fast Moving'];
-let sheets={},activeSheet='Master Stok',activePage='overview',filteredRows=[],loading=false,charts={},editing=null;
+
+let sheets={};
+let activeSheet='Master Stok';
+let activePage='overview';
+let filteredRows=[];
+let loading=false;
+let charts={};
+let editing=null;
+let stockHistory=[];
+
 const $=id=>document.getElementById(id);
-function norm(v){return String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function num(v){if(typeof v==='number')return Number.isFinite(v)?v:null;let s=String(v??'').trim();if(!s)return null;s=s.replace(/[^\d,.-]/g,'');if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(s.includes(','))s=s.replace(',','.');let n=Number(s);return Number.isFinite(n)?n:null}
-function fmt(v){return Number(v||0).toLocaleString('id-ID')}
-function setConn(ok,msg){$('connection').classList.toggle('offline',!ok);$('connectionText').textContent=msg;$('sideStatus').textContent=ok?'● Terhubung':'● Koneksi terputus'}
-function notice(msg){$('notice').textContent=msg;$('notice').classList.add('show')}
-function clearNotice(){$('notice').classList.remove('show')}
-function jsonp(url,done){const cb='wh_'+Date.now()+'_'+Math.floor(Math.random()*1e6),s=document.createElement('script');let ended=false;const timer=setTimeout(()=>finish({success:false,message:'Permintaan timeout.'}),25000);function finish(data){if(ended)return;ended=true;clearTimeout(timer);delete window[cb];s.remove();done(data)}window[cb]=finish;s.onerror=()=>finish({success:false,message:'Gagal menghubungi Apps Script.'});s.src=url+(url.includes('?')?'&':'?')+'callback='+cb+'&_='+Date.now();document.body.appendChild(s)}
-function fetchData(){if(loading)return;loading=true;$('refresh').disabled=true;jsonp(API_URL,(data)=>{loading=false;$('refresh').disabled=false;if(!data||data.success!==true){setConn(false,'Gagal memuat data');notice(data?.message||'Respons API tidak valid.');return}if(!data.sheets){setConn(false,'Format API tidak sesuai');notice('Respons API tidak memiliki data sheets.');return}sheets=data.sheets;setConn(true,'Terhubung ke Google Spreadsheet');clearNotice();renderOverview();if(activePage==='table')renderTable();let stamp=new Date(data.updatedAt||Date.now()).toLocaleString('id-ID');$('updated').textContent='Sinkronisasi '+stamp;$('sheetUpdated').textContent='Terakhir diperbarui '+stamp;});}
-function sheet(name){return sheets[name]||{headers:[],rows:[],rowNumbers:[]}}
-function col(headers,patterns){return headers.findIndex(h=>patterns.some(p=>p.test(norm(h))))}
-function masterData(){let d=sheet('Master Stok'),hi=col(d.headers,[/^nama barang$/,/nama barang/]),si=col(d.headers,[/^stok$/]),ti=col(d.headers,[/^status$/]);return d.rows.map((r,i)=>({name:r[hi]||'',stock:num(r[si])??0,status:String(r[ti]||''),row:r,rowNo:d.rowNumbers?.[i]})).filter(x=>x.name)}
-function renderRank(el,items,valueFn,unit='pcs',bar=true){if(!items.length){$(el).innerHTML='<div class="empty">Belum ada data.</div>';return}let max=Math.max(1,...items.map(valueFn));$(el).innerHTML='<div class="rank-list">'+items.map(x=>{let v=valueFn(x);return `<div><div class="rank-row"><div><div class="rank-name">${esc(x.name)}</div><div class="rank-meta">${x.meta||''}</div></div><div class="rank-value">${fmt(v)} ${unit}</div></div>${bar?`<div class="rank-bar"><span style="width:${Math.max(3,v/max*100)}%"></span></div>`:''}</div>`}).join('')+'</div>'}
+
+function norm(v){
+  return String(v??'').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+}
+
+function esc(v){
+  return String(v??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function num(v){
+  if(typeof v==='number')return Number.isFinite(v)?v:null;
+  let s=String(v??'').trim();
+  if(!s)return null;
+  s=s.replace(/[^\d,.-]/g,'');
+  if(s.includes(',')&&s.includes('.')){
+    s=s.lastIndexOf(',')>s.lastIndexOf('.')
+      ?s.replace(/\./g,'').replace(',','.')
+      :s.replace(/,/g,'');
+  }else if(s.includes(',')){
+    s=s.replace(',','.');
+  }
+  const n=Number(s);
+  return Number.isFinite(n)?n:null;
+}
+
+function fmt(v){
+  return Number(v||0).toLocaleString('id-ID');
+}
+
+function setConn(ok,msg){
+  $('connection').classList.toggle('offline',!ok);
+  $('connectionText').textContent=msg;
+  $('sideStatus').textContent=ok?'● Terhubung':'● Koneksi terputus';
+}
+
+function notice(msg){
+  $('notice').textContent=msg;
+  $('notice').classList.add('show');
+}
+
+function clearNotice(){
+  $('notice').classList.remove('show');
+}
+
+function jsonp(url,done){
+  const cb='wh_'+Date.now()+'_'+Math.floor(Math.random()*1e6);
+  const s=document.createElement('script');
+  let ended=false;
+  const timer=setTimeout(
+    ()=>finish({success:false,message:'Permintaan timeout.'}),
+    25000
+  );
+
+  function finish(data){
+    if(ended)return;
+    ended=true;
+    clearTimeout(timer);
+    delete window[cb];
+    s.remove();
+    done(data);
+  }
+
+  window[cb]=finish;
+  s.onerror=()=>finish({
+    success:false,
+    message:'Gagal menghubungi Apps Script.'
+  });
+
+  s.src=url+(url.includes('?')?'&':'?')+
+    'callback='+cb+'&_='+Date.now();
+
+  document.body.appendChild(s);
+}
+
+function fetchData(){
+  if(loading)return;
+  loading=true;
+  $('refresh').disabled=true;
+
+  jsonp(API_URL,data=>{
+    loading=false;
+    $('refresh').disabled=false;
+
+    if(!data||data.success!==true){
+      setConn(false,'Gagal memuat data');
+      notice(data?.message||'Respons API tidak valid.');
+      return;
+    }
+
+    if(!data.sheets){
+      setConn(false,'Format API tidak sesuai');
+      notice('Respons API tidak memiliki data sheets.');
+      return;
+    }
+
+    sheets=data.sheets;
+    setConn(true,'Terhubung ke Google Spreadsheet');
+    clearNotice();
+
+    renderOverview();
+
+    if(activePage==='table')renderTable();
+
+    const stamp=new Date(data.updatedAt||Date.now())
+      .toLocaleString('id-ID');
+
+    $('updated').textContent='Sinkronisasi '+stamp;
+    $('sheetUpdated').textContent='Terakhir diperbarui '+stamp;
+
+    fetchHistory();
+  });
+}
+
+function sheet(name){
+  return sheets[name]||{headers:[],rows:[],rowNumbers:[]};
+}
+
+function col(headers,patterns){
+  return headers.findIndex(h=>
+    patterns.some(p=>p.test(norm(h)))
+  );
+}
+
+function masterData(){
+  const d=sheet('Master Stok');
+  const hi=col(d.headers,[/^nama barang$/,/nama barang/]);
+  const si=col(d.headers,[/^stok$/]);
+  const ti=col(d.headers,[/^status$/]);
+
+  return d.rows.map((r,i)=>({
+    name:r[hi]||'',
+    stock:num(r[si])??0,
+    status:String(r[ti]||''),
+    row:r,
+    rowNo:d.rowNumbers?.[i]
+  })).filter(x=>x.name);
+}
+
+function renderRank(el,items,valueFn,unit='pcs',bar=true){
+  if(!items.length){
+    $(el).innerHTML='<div class="empty">Belum ada data.</div>';
+    return;
+  }
+
+  const max=Math.max(1,...items.map(valueFn));
+
+  $(el).innerHTML=
+    '<div class="rank-scroll"><div class="rank-list">'+
+    items.map(x=>{
+      const v=valueFn(x);
+
+      return `
+        <div>
+          <div class="rank-row">
+            <div>
+              <div class="rank-name">${esc(x.name)}</div>
+              <div class="rank-meta">${x.meta||''}</div>
+            </div>
+            <div class="rank-value">${fmt(v)} ${unit}</div>
+          </div>
+          ${bar?`
+            <div class="rank-bar">
+              <span style="width:${Math.max(3,v/max*100)}%"></span>
+            </div>`:''}
+        </div>`;
+    }).join('')+
+    '</div></div>';
+}
+
 function parseSheetDate(value){
-  const s=String(value??'').trim();if(!s)return null;
+  const s=String(value??'').trim();
+  if(!s)return null;
+
   let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
-  if(m){const d=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));return Number.isNaN(d.getTime())?null:d;}
+
+  if(m){
+    const d=new Date(
+      Number(m[3]),Number(m[2])-1,Number(m[1])
+    );
+    return Number.isNaN(d.getTime())?null:d;
+  }
+
   m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if(m){const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));return Number.isNaN(d.getTime())?null:d;}
+
+  if(m){
+    const d=new Date(
+      Number(m[1]),Number(m[2])-1,Number(m[3])
+    );
+    return Number.isNaN(d.getTime())?null:d;
+  }
+
   return null;
 }
+
 function subtractMonths(date,months){
-  const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
-  const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()-months);
-  const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));
-  d.setHours(0,0,0,0);return d;
+  const d=new Date(
+    date.getFullYear(),date.getMonth(),date.getDate()
+  );
+  const day=d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth()-months);
+
+  const last=new Date(
+    d.getFullYear(),d.getMonth()+1,0
+  ).getDate();
+
+  d.setDate(Math.min(day,last));
+  d.setHours(0,0,0,0);
+  return d;
 }
+
 function transactionFrequency(sheetName,period){
-  const d=sheet(sheetName),headers=d.headers||[],rows=d.rows||[];
+  const d=sheet(sheetName);
+  const headers=d.headers||[];
+  const rows=d.rows||[];
+
   const nameIndex=col(headers,[/^nama barang$/,/nama barang/]);
-  let dateIndex=col(headers,[/^tanggal$/, /^tgl$/, /tanggal transaksi/, /^date$/, /column 1/]);
-  if(dateIndex<0)dateIndex=0; // Kolom tanggal pada Stok Masuk menggunakan header lama "Column 1".
-  const today=new Date();today.setHours(23,59,59,999);
-  const start=period==='all'?null:subtractMonths(new Date(),Number(period));
+  let dateIndex=col(headers,[
+    /^tanggal$/,/^tgl$/,/tanggal transaksi/,/^date$/,/column 1/
+  ]);
+
+  if(dateIndex<0)dateIndex=0;
+
+  const today=new Date();
+  today.setHours(23,59,59,999);
+
+  const start=period==='all'
+    ?null
+    :subtractMonths(new Date(),Number(period));
+
   const result=new Map();
   if(nameIndex<0)return result;
+
   rows.forEach(row=>{
-    const name=String(row[nameIndex]||'').trim();if(!name)return;
-    const date=parseSheetDate(row[dateIndex]);if(!date)return;
+    const name=String(row[nameIndex]||'').trim();
+    if(!name)return;
+
+    const date=parseSheetDate(row[dateIndex]);
+    if(!date)return;
+
     date.setHours(0,0,0,0);
     if(date>today||(start&&date<start))return;
-    const key=norm(name);const item=result.get(key)||{name, masuk:0, keluar:0};
-    if(sheetName==='Stok Masuk')item.masuk++;else item.keluar++;
+
+    const key=norm(name);
+    const item=result.get(key)||{
+      name,masuk:0,keluar:0
+    };
+
+    if(sheetName==='Stok Keluar'){
+      item.keluar++;
+    }else{
+      item.masuk++;
+    }
+
     result.set(key,item);
   });
+
   return result;
 }
+
 function renderFastMoving(){
   const period=$('fastPeriod')?.value||'all';
+
   const incoming=transactionFrequency('Stok Masuk',period);
+  const preorder=transactionFrequency('PreOrder Masuk',period);
   const outgoing=transactionFrequency('Stok Keluar',period);
+
   const combined=new Map();
-  [incoming,outgoing].forEach(map=>map.forEach((v,k)=>{
-    const item=combined.get(k)||{name:v.name,masuk:0,keluar:0};
-    item.masuk+=v.masuk||0;item.keluar+=v.keluar||0;combined.set(k,item);
-  }));
-  const fast=[...combined.values()].map(x=>({...x,value:x.masuk+x.keluar,meta:`Masuk ${fmt(x.masuk)} · Keluar ${fmt(x.keluar)}`}))
-    .filter(x=>x.value>0).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name,'id')).slice(0,3);
-  const label=period==='all'?'semua tanggal sebelumnya':`${period} bulan terakhir`;
-  $('fastSubtitle').textContent=`3 barang dengan frekuensi masuk dan keluar tertinggi · ${label}`;
+
+  [incoming,preorder,outgoing].forEach((map,index)=>{
+    map.forEach((v,k)=>{
+      const item=combined.get(k)||{
+        name:v.name,masuk:0,preorder:0,keluar:0
+      };
+
+      if(index===0)item.masuk+=v.masuk||0;
+      if(index===1)item.preorder+=v.masuk||0;
+      if(index===2)item.keluar+=v.keluar||0;
+
+      combined.set(k,item);
+    });
+  });
+
+  const fast=[...combined.values()].map(x=>({
+    ...x,
+    value:x.masuk+x.preorder+x.keluar,
+    meta:`Masuk ${fmt(x.masuk)} · PO ${fmt(x.preorder)} · Keluar ${fmt(x.keluar)}`
+  }))
+  .filter(x=>x.value>0)
+  .sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name,'id'))
+  .slice(0,3);
+
+  const label=period==='all'
+    ?'semua tanggal sebelumnya'
+    :`${period} bulan terakhir`;
+
+  $('fastSubtitle').textContent=
+    `3 barang dengan aktivitas transaksi tertinggi · ${label}`;
+
   renderRank('fastList',fast,x=>x.value,'aktivitas',false);
 }
-function renderOverview(){const m=masterData(),total=m.reduce((s,x)=>s+x.stock,0),zero=m.filter(x=>x.stock<=0),low=m.filter(x=>x.stock>0&&norm(x.status)==='hampir habis');$('totalItems').textContent=fmt(m.length);$('totalStock').textContent=fmt(total);$('zeroStock').textContent=fmt(zero.length);$('lowStock').textContent=fmt(low.length);
-renderRank('topStock',[...m].sort((a,b)=>b.stock-a.stock).slice(0,3),x=>x.stock);
-renderRank('lowList',low.sort((a,b)=>a.stock-b.stock).slice(0,3),x=>x.stock);
-renderRank('zeroList',zero.slice(0,3),x=>x.stock);
-renderFastMoving();
-let po=sheet('PreOrder'),ph=po.headers,pi=col(ph,[/^nama barang$/]),pq=col(ph,[/qty pesanan/]),pr=col(ph,[/qty diterima/]),ps=col(ph,[/sisa po/]),pst=col(ph,[/^status$/]);let active=po.rows.map(r=>({name:r[pi]||'',ordered:num(r[pq])||0,received:num(r[pr])||0,remaining:num(r[ps]),status:String(r[pst]||'')})).filter(x=>x.name&&x.status&&norm(x.status)!=='selesai'&&(x.remaining===null||x.remaining>0));$('poCount').textContent=active.length+' PO aktif';$('poList').innerHTML=active.length?active.map(x=>`<div class="po-row"><div><div class="po-name">${esc(x.name)}</div><div class="po-detail">${esc(x.status)} · Diterima ${fmt(x.received)} dari ${fmt(x.ordered)}</div></div><span class="pill pending">${x.remaining===null?'Proses':fmt(x.remaining)+' sisa'}</span></div>`).join(''):'<div class="empty">Tidak ada PO yang masih dalam proses.</div>';
-drawCharts(m,low.length,zero.length,m.length-low.length-zero.length);}
-function drawCharts(m,low,zero,available){if(!window.Chart)return;Object.values(charts).forEach(c=>c.destroy());let ctx=$('stockChart');charts.stock=new Chart(ctx,{type:'doughnut',data:{labels:['Tersedia','Hampir Habis','Habis'],datasets:[{data:[Math.max(0,available),low,zero],backgroundColor:['#75c5a7','#f0c65e','#e47c73'],borderWidth:3,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{family:'DM Sans',size:10}}}}}});
-let incoming=sheet('Stok Masuk'),outgoing=sheet('Stok Keluar');function sumQty(d,rx){let i=col(d.headers,rx);return d.rows.reduce((s,r)=>s+(num(r[i])||0),0)}let inc=sumQty(incoming,[/stok masuk/,/^jumlah masuk$/,/qty masuk/]),out=sumQty(outgoing,[/stok keluar/,/^jumlah keluar$/,/qty keluar/]);charts.move=new Chart($('movementChart'),{type:'bar',data:{labels:['Stok Masuk','Stok Keluar'],datasets:[{data:[inc,out],backgroundColor:['#72bea5','#f0bd61'],borderRadius:8,maxBarThickness:58}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:9}}},x:{ticks:{font:{size:10}}}}}});}
-function showPage(page,sheetName){activePage=page;if(sheetName)activeSheet=sheetName;$('overviewPage').classList.toggle('hidden',page!=='overview');$('tablePage').classList.toggle('hidden',page!=='table');$('pageTitle').textContent=page==='overview'?'Inventory Overview':TITLES[activeSheet];document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',page==='overview'?b.dataset.page==='overview':b.dataset.sheet===activeSheet));if(page==='table')renderTable();}
-function renderTable(){let d=sheet(activeSheet),headers=d.headers||[],rows=d.rows||[];$('tableTitle').textContent=TITLES[activeSheet]||activeSheet;$('tableSub').textContent=activeSheet+' • '+headers.length+' kolom • '+rows.length+' baris';$('addBtn').classList.toggle('hidden',READONLY_SHEETS.includes(activeSheet));buildControls(headers,rows);drawTable();}
-function buildControls(headers,rows){let status=$('statusFilter'),sort=$('sortBy'),idx=col(headers,[/^status$/,/^kondisi$/,/status preorder/]);status.innerHTML='<option value="">Semua status</option>';if(idx>=0){[...new Set(rows.map(r=>String(r[idx]||'').trim()).filter(Boolean))].sort().forEach(v=>status.add(new Option(v,v)));status.classList.remove('hidden')}else status.classList.add('hidden');sort.innerHTML='<option value="">Urutkan: Default</option>';headers.forEach((h,i)=>sort.add(new Option('Urutkan: '+h,String(i))));}
-function drawTable(){let d=sheet(activeSheet),headers=d.headers||[],rows=d.rows||[],q=norm($('search').value),si=col(headers,[/^status$/,/^kondisi$/,/status preorder/]),selected=$('statusFilter').value;let result=rows.map((r,i)=>({r,rowNo:d.rowNumbers?.[i]||i+2})).filter(o=>(!q||o.r.some(v=>norm(v).includes(q)))&&(!selected||String(o.r[si]||'')===selected));let sort=$('sortBy').value;if(sort!==''){let ix=Number(sort),dir=$('sortDir').value==='desc'?-1:1;result.sort((a,b)=>{let av=num(a.r[ix]),bv=num(b.r[ix]);return av!==null&&bv!==null?(av-bv)*dir:String(a.r[ix]||'').localeCompare(String(b.r[ix]||''),'id',{numeric:true})*dir})}filteredRows=result.map(x=>x.r);$('thead').innerHTML='<tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+(!READONLY_SHEETS.includes(activeSheet)?'<th>Aksi</th>':'')+'</tr>';$('tbody').innerHTML=result.map(o=>'<tr>'+headers.map((h,i)=>'<td'+(/catatan|keterangan/i.test(h)?' class="note-cell"':'')+'>'+cell(h,o.r[i])+'</td>').join('')+(!READONLY_SHEETS.includes(activeSheet)?`<td><div class="row-actions"><button class="iconbtn" onclick="editRow(${o.rowNo})">Edit</button><button class="iconbtn" onclick="deleteRow(${o.rowNo})">Hapus</button></div></td>`:'')+'</tr>').join('');let has=result.length>0;$('dataTable').hidden=!has;$('empty').hidden=has;$('empty').textContent='Tidak ada data yang cocok.';$('loading').hidden=true;$('countInfo').textContent='Menampilkan '+fmt(result.length)+' dari '+fmt(rows.length)+' baris';}
-function cell(h,v){let n=norm(h),t=String(v??'');if(/status|kondisi/.test(n)){const statusText=norm(t);let c=/hampir/.test(statusText)?'low':/habis|ditolak|batal/.test(statusText)?'zero':/menunggu|proses|sebagian/.test(statusText)?'low':'';return '<span class="status '+c+'">'+esc(t)+'</span>'}if(/catatan|keterangan/.test(n))return '<div class="note-text">'+esc(t)+'</div>';return esc(t)}
+
+function renderOverview(){
+  const m=masterData();
+  const total=m.reduce((s,x)=>s+x.stock,0);
+  const zero=m.filter(x=>x.stock<=0);
+  const low=m.filter(x=>
+    x.stock>0&&norm(x.status)==='hampir habis'
+  );
+
+  $('totalItems').textContent=fmt(m.length);
+  $('totalStock').textContent=fmt(total);
+  $('zeroStock').textContent=fmt(zero.length);
+  $('lowStock').textContent=fmt(low.length);
+
+  renderRank(
+    'topStock',
+    [...m].sort((a,b)=>b.stock-a.stock),
+    x=>x.stock
+  );
+
+  renderRank(
+    'lowList',
+    [...low].sort((a,b)=>a.stock-b.stock),
+    x=>x.stock
+  );
+
+  renderRank('zeroList',zero,x=>x.stock);
+
+  renderFastMoving();
+
+  const po=sheet('PreOrder');
+  const ph=po.headers;
+
+  const pi=col(ph,[/^nama barang$/]);
+  const pq=col(ph,[/qty pesanan/]);
+  const pr=col(ph,[/qty diterima/]);
+  const ps=col(ph,[/sisa po/]);
+  const pst=col(ph,[/^status$/]);
+
+  const active=po.rows.map(r=>({
+    name:r[pi]||'',
+    ordered:num(r[pq])||0,
+    received:num(r[pr])||0,
+    remaining:num(r[ps]),
+    status:String(r[pst]||'')
+  })).filter(x=>
+    x.name&&x.status&&norm(x.status)!=='selesai'&&
+    (x.remaining===null||x.remaining>0)
+  );
+
+  $('poCount').textContent=active.length+' PO aktif';
+
+  $('poList').innerHTML=active.length
+    ?active.map(x=>`
+      <div class="po-row">
+        <div>
+          <div class="po-name">${esc(x.name)}</div>
+          <div class="po-detail">${esc(x.status)} · Diterima ${fmt(x.received)} dari ${fmt(x.ordered)}</div>
+        </div>
+        <span class="pill pending">${x.remaining===null?'Proses':fmt(x.remaining)+' sisa'}</span>
+      </div>`).join('')
+    :'<div class="empty">Tidak ada PO yang masih dalam proses.</div>';
+
+  drawCharts(m,low.length,zero.length,m.length-low.length-zero.length);
+}
+
+function drawCharts(m,low,zero,available){
+  if(!window.Chart)return;
+
+  if(charts.stock)charts.stock.destroy();
+
+  charts.stock=new Chart($('stockChart'),{
+    type:'doughnut',
+    data:{
+      labels:['Tersedia','Hampir Habis','Habis'],
+      datasets:[{
+        data:[
+          Math.max(0,available),low,zero
+        ],
+        backgroundColor:['#75c5a7','#f0c65e','#e47c73'],
+        borderWidth:3,
+        borderColor:'#fff'
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{
+          position:'bottom',
+          labels:{
+            boxWidth:9,
+            font:{family:'DM Sans',size:9}
+          }
+        }
+      }
+    }
+  });
+
+  drawActivityChart();
+}
+
+function drawActivityChart(){
+  if(!window.Chart)return;
+
+  const period=$('activityPeriod')?.value||'week';
+  const today=new Date();
+  today.setHours(23,59,59,999);
+
+  let start=null;
+
+  if(period==='week'){
+    start=new Date();
+    start.setDate(start.getDate()-6);
+    start.setHours(0,0,0,0);
+  }else if(period==='month'){
+    start=new Date();
+    start.setMonth(start.getMonth()-1);
+    start.setHours(0,0,0,0);
+  }
+
+  function getDailyData(sheetName,patterns){
+    const d=sheet(sheetName);
+    let dateIndex=col(d.headers,[
+      /^tanggal$/,/^tgl$/,/tanggal transaksi/,/column 1/
+    ]);
+    if(dateIndex<0)dateIndex=0;
+
+    const qtyIndex=col(d.headers,patterns);
+    const result=new Map();
+
+    d.rows.forEach(row=>{
+      const date=parseSheetDate(row[dateIndex]);
+      if(!date||qtyIndex<0)return;
+
+      date.setHours(0,0,0,0);
+      if(date>today||(start&&date<start))return;
+
+      const key=[
+        date.getFullYear(),
+        String(date.getMonth()+1).padStart(2,'0'),
+        String(date.getDate()).padStart(2,'0')
+      ].join('-');
+
+      result.set(
+        key,
+        (result.get(key)||0)+(num(row[qtyIndex])||0)
+      );
+    });
+
+    return result;
+  }
+
+  const masuk=getDailyData('Stok Masuk',[
+    /stok masuk/,/^jumlah masuk$/,/qty masuk/
+  ]);
+
+  const keluar=getDailyData('Stok Keluar',[
+    /stok keluar/,/^jumlah keluar$/,/qty keluar/
+  ]);
+
+  const keys=[...new Set([
+    ...masuk.keys(),...keluar.keys()
+  ])].sort();
+
+  const labels=keys.map(key=>{
+    const p=key.split('-');
+    return `${p[2]}/${p[1]}`;
+  });
+
+  if(charts.move)charts.move.destroy();
+
+  charts.move=new Chart($('movementChart'),{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {
+          label:'Stok Masuk',
+          data:keys.map(k=>masuk.get(k)||0),
+          backgroundColor:'#72bea5',
+          borderRadius:5
+        },
+        {
+          label:'Stok Keluar',
+          data:keys.map(k=>keluar.get(k)||0),
+          backgroundColor:'#f0bd61',
+          borderRadius:5
+        }
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{
+          position:'bottom',
+          labels:{boxWidth:9,font:{size:9}}
+        }
+      },
+      scales:{
+        y:{beginAtZero:true,ticks:{font:{size:9}}},
+        x:{ticks:{font:{size:9}}}
+      }
+    }
+  });
+}
+
+function fetchHistory(){
+  jsonp(API_URL+'?action=history',data=>{
+    if(!data||!data.success)return;
+
+    stockHistory=Array.isArray(data.history)
+      ?data.history:[];
+
+    renderHistory();
+  });
+}
+
+function historyDate(value){
+  const date=parseSheetDate(value);
+  if(date)return date;
+
+  const parsed=new Date(value);
+  return Number.isNaN(parsed.getTime())?null:parsed;
+}
+
+function renderHistory(){
+  const q=norm($('historySearch').value);
+  const type=$('historyType').value;
+  const period=$('historyPeriod').value;
+
+  const now=new Date();
+  now.setHours(23,59,59,999);
+
+  let start=null;
+
+  if(period==='week'){
+    start=new Date();
+    start.setDate(start.getDate()-6);
+    start.setHours(0,0,0,0);
+  }else if(period==='month'){
+    start=new Date();
+    start.setMonth(start.getMonth()-1);
+    start.setHours(0,0,0,0);
+  }
+
+  const rows=stockHistory.filter(item=>{
+    const nameMatch=!q||norm(item.name).includes(q);
+    const typeMatch=!type||item.type===type;
+    const date=historyDate(item.date||item.timestamp);
+
+    const dateMatch=!start||
+      (date&&date>=start&&date<=now);
+
+    return nameMatch&&typeMatch&&dateMatch;
+  });
+
+  $('historyBody').innerHTML=rows.map(item=>{
+    const date=historyDate(item.date||item.timestamp);
+    const dateText=date
+      ?date.toLocaleDateString('id-ID')
+      :'—';
+
+    let typeClass='';
+    if(item.type==='Stok Keluar')typeClass='out';
+
+    if(
+      item.type==='PreOrder Masuk'||
+      item.type==='Perubahan Qty Diterima'
+    )typeClass='po';
+
+    let quantity=String(item.quantity??'');
+
+    if(item.type==='Perubahan Qty Diterima'){
+      const delta=Number(item.quantity)||0;
+      quantity=
+        `${fmt(item.oldQuantity)} → ${fmt(item.newQuantity)} `+
+        `(${delta>0?'+':''}${fmt(delta)})`;
+    }
+
+    return `
+      <tr>
+        <td>${esc(dateText)}</td>
+        <td><span class="history-type ${typeClass}">${esc(item.type||'—')}</span></td>
+        <td>${esc(item.name||'—')}</td>
+        <td class="number">${esc(quantity||'—')}</td>
+        <td>${esc(item.location||'—')}</td>
+        <td class="note-cell"><div class="note-text">${esc(item.description||'—')}</div></td>
+        <td>${esc(item.source||'Spreadsheet')}</td>
+      </tr>`;
+  }).join('');
+
+  $('historyEmpty').hidden=rows.length>0;
+  $('historyCount').textContent=fmt(rows.length)+' aktivitas';
+}
+
+function showPage(page,sheetName){
+  activePage=page;
+  if(sheetName)activeSheet=sheetName;
+
+  $('overviewPage').classList.toggle('hidden',page!=='overview');
+  $('tablePage').classList.toggle('hidden',page!=='table');
+
+  $('pageTitle').textContent=
+    page==='overview'?'Inventory Overview':TITLES[activeSheet];
+
+  document.querySelectorAll('#nav button').forEach(b=>{
+    b.classList.toggle(
+      'active',
+      page==='overview'
+        ?b.dataset.page==='overview'
+        :b.dataset.sheet===activeSheet
+    );
+  });
+
+  if(page==='table')renderTable();
+}
+
+function renderTable(){
+  const d=sheet(activeSheet);
+  const headers=d.headers||[];
+  const rows=d.rows||[];
+
+  $('tableTitle').textContent=TITLES[activeSheet]||activeSheet;
+  $('tableSub').textContent=
+    activeSheet+' • '+headers.length+' kolom • '+rows.length+' baris';
+
+  $('addBtn').classList.toggle(
+    'hidden',
+    READONLY_SHEETS.includes(activeSheet)
+  );
+
+  buildControls(headers,rows);
+  drawTable();
+}
+
+function buildControls(headers,rows){
+  const status=$('statusFilter');
+  const sort=$('sortBy');
+  const idx=col(headers,[
+    /^status$/,/^kondisi$/,/status preorder/
+  ]);
+
+  status.innerHTML='<option value="">Semua status</option>';
+
+  if(idx>=0){
+    [...new Set(
+      rows.map(r=>String(r[idx]||'').trim()).filter(Boolean)
+    )].sort().forEach(v=>status.add(new Option(v,v)));
+
+    status.classList.remove('hidden');
+  }else{
+    status.classList.add('hidden');
+  }
+
+  sort.innerHTML='<option value="">Urutkan: Default</option>';
+  headers.forEach((h,i)=>{
+    sort.add(new Option('Urutkan: '+h,String(i)));
+  });
+}
+
+function drawTable(){
+  const d=sheet(activeSheet);
+  const headers=d.headers||[];
+  const rows=d.rows||[];
+  const q=norm($('search').value);
+
+  const si=col(headers,[
+    /^status$/,/^kondisi$/,/status preorder/
+  ]);
+
+  const selected=$('statusFilter').value;
+
+  let result=rows.map((r,i)=>({
+    r,
+    rowNo:d.rowNumbers?.[i]||i+2
+  })).filter(o=>
+    (!q||o.r.some(v=>norm(v).includes(q)))&&
+    (!selected||String(o.r[si]||'')===selected)
+  );
+
+  const sort=$('sortBy').value;
+
+  if(sort!==''){
+    const ix=Number(sort);
+    const dir=$('sortDir').value==='desc'?-1:1;
+
+    result.sort((a,b)=>{
+      const av=num(a.r[ix]);
+      const bv=num(b.r[ix]);
+
+      return av!==null&&bv!==null
+        ?(av-bv)*dir
+        :String(a.r[ix]||'').localeCompare(
+          String(b.r[ix]||''),
+          'id',
+          {numeric:true}
+        )*dir;
+    });
+  }
+
+  filteredRows=result.map(x=>x.r);
+
+  $('thead').innerHTML=
+    '<tr>'+
+    headers.map(h=>'<th>'+esc(h)+'</th>').join('')+
+    (!READONLY_SHEETS.includes(activeSheet)?'<th>Aksi</th>':'')+
+    '</tr>';
+
+  $('tbody').innerHTML=result.map(o=>
+    '<tr>'+
+    headers.map((h,i)=>
+      '<td'+(/catatan|keterangan/i.test(h)?' class="note-cell"':'')+'>'+
+      cell(h,o.r[i])+'</td>'
+    ).join('')+
+    (!READONLY_SHEETS.includes(activeSheet)?`
+      <td>
+        <div class="row-actions">
+          <button class="iconbtn" onclick="editRow(${o.rowNo})">Edit</button>
+          <button class="iconbtn" onclick="deleteRow(${o.rowNo})">Hapus</button>
+        </div>
+      </td>`:'')+
+    '</tr>'
+  ).join('');
+
+  const has=result.length>0;
+  $('dataTable').hidden=!has;
+  $('empty').hidden=has;
+  $('loading').hidden=true;
+
+  $('countInfo').textContent=
+    'Menampilkan '+fmt(result.length)+' dari '+fmt(rows.length)+' baris';
+}
+
+function cell(h,v){
+  const n=norm(h);
+  const t=String(v??'');
+
+  if(/status|kondisi/.test(n)){
+    const statusText=norm(t);
+    let c=/hampir/.test(statusText)
+      ?'low'
+      :/habis|ditolak|batal/.test(statusText)
+        ?'zero'
+        :/menunggu|proses|sebagian/.test(statusText)
+          ?'low':'';
+
+    return '<span class="status '+c+'">'+esc(t)+'</span>';
+  }
+
+  if(/catatan|keterangan/.test(n)){
+    return '<div class="note-text">'+esc(t)+'</div>';
+  }
+
+  return esc(t);
+}
+
 function isDateColumn(sheetName,index,header){
   const known={
     'Stok Masuk':[0],
     'Stok Keluar':[0],
     'PreOrder':[0,4,9]
   };
-  return (known[sheetName]||[]).includes(index)||/(tanggal|tgl|date|estimasi kedatangan)/i.test(String(header||''));
+
+  return (known[sheetName]||[]).includes(index)||
+    /(tanggal|tgl|date|estimasi kedatangan)/i.test(String(header||''));
 }
+
 function dateInputValue(value){
-  const s=String(value??'').trim();if(!s)return '';
+  const s=String(value??'').trim();
+  if(!s)return '';
+
   let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
-  if(m)return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+
+  if(m){
+    return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+  }
+
   m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
-  const d=new Date(s);if(!Number.isNaN(d.getTime()))return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+  if(m){
+    return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  }
+
+  const d=new Date(s);
+
+  if(!Number.isNaN(d.getTime())){
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
   return '';
 }
+
 function dateSheetValue(value){
-  if(!value)return '';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!value)return '';
+
+  const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
   return m?`${m[3]}/${m[2]}/${m[1]}`:value;
 }
+
 function openEditor(rowNo=null){
   if(READONLY_SHEETS.includes(activeSheet))return;
-  let d=sheet(activeSheet),headers=d.headers||[],record=[];
-  if(rowNo!==null){const rowIndex=(d.rowNumbers||[]).indexOf(rowNo);record=rowIndex>=0?(d.rows[rowIndex]||[]):[];}
-  editing=rowNo===null?{mode:'add'}:{mode:'update',row:rowNo};
-  $('modalTitle').textContent=rowNo===null?'Tambah '+TITLES[activeSheet]:'Edit '+TITLES[activeSheet];
-  let allowed=EDITABLE[activeSheet]||[],masterNames=masterData().map(x=>x.name).filter(Boolean);
-  const productField=(activeSheet==='PreOrder'&&[1].includes(0))||(['Stok Masuk','Stok Keluar'].includes(activeSheet)&&1>=0);
+
+  const d=sheet(activeSheet);
+  const headers=d.headers||[];
+  let record=[];
+
+  if(rowNo!==null){
+    const rowIndex=(d.rowNumbers||[]).indexOf(rowNo);
+    record=rowIndex>=0?(d.rows[rowIndex]||[]):[];
+  }
+
+  editing=rowNo===null
+    ?{mode:'add'}
+    :{mode:'update',row:rowNo};
+
+  $('modalTitle').textContent=
+    rowNo===null?'Tambah '+TITLES[activeSheet]
+    :'Edit '+TITLES[activeSheet];
+
+  const allowed=EDITABLE[activeSheet]||[];
+  const masterNames=masterData().map(x=>x.name).filter(Boolean);
+
   $('modalBody').innerHTML=headers.map((h,i)=>{
-    let val=record[i]??'';if(!allowed.includes(i))return '';
-    let isProduct=(activeSheet==='PreOrder'&&i===1)||(['Stok Masuk','Stok Keluar'].includes(activeSheet)&&i===1);
-    let isDate=isDateColumn(activeSheet,i,h);
-    let type=isDate?'date':/qty|stok masuk|stok keluar/i.test(h)?'number':'text';
+    const val=record[i]??'';
+    if(!allowed.includes(i))return '';
+
+    const isProduct=
+      (activeSheet==='PreOrder'&&i===1)||
+      (['Stok Masuk','Stok Keluar'].includes(activeSheet)&&i===1);
+
+    const isDate=isDateColumn(activeSheet,i,h);
+    const type=isDate?'date':
+      /qty|stok masuk|stok keluar/i.test(h)?'number':'text';
+
     let input='';
+
     if(isProduct){
       const listId='barangOptions_'+activeSheet.replace(/\W/g,'_');
-      input=`<input data-col="${i}" type="text" list="${listId}" autocomplete="off" placeholder="Ketik nama barang..." value="${esc(val)}"><datalist id="${listId}">${masterNames.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`;
+
+      input=`
+        <input data-col="${i}" type="text" list="${listId}"
+          autocomplete="off" placeholder="Ketik nama barang..."
+          value="${esc(val)}">
+        <datalist id="${listId}">
+          ${masterNames.map(n=>`<option value="${esc(n)}"></option>`).join('')}
+        </datalist>`;
     }else if(isDate){
-      input=`<input data-col="${i}" type="date" value="${esc(dateInputValue(val))}" aria-label="Pilih ${esc(h)}">`;
+      input=`
+        <input data-col="${i}" type="date"
+          value="${esc(dateInputValue(val))}"
+          aria-label="Pilih ${esc(h)}">`;
     }else{
-      input=`<input data-col="${i}" type="${type}" value="${esc(val)}" ${type==='number'?'min="0" step="any"':''}>`;
+      input=`
+        <input data-col="${i}" type="${type}"
+          value="${esc(val)}"
+          ${type==='number'?'min="0" step="any"':''}>`;
     }
-    const label=(activeSheet==='Stok Masuk'&&i===0)||(activeSheet==='Stok Keluar'&&i===0)?'Tanggal':h;
-    return `<div class="form-field"><label>${esc(label)}</label>${input}</div>`;
-  }).join('')+(activeSheet==='PreOrder'?'<div class="readonly-note">Sisa PO dan Status dihitung otomatis oleh rumus spreadsheet. Website hanya mengisi Qty Diterima dan kolom input lainnya.</div>':'')+(activeSheet==='Master Stok'?'<div class="readonly-note">Stok dan Status merupakan kolom formula dan tidak dapat diedit dari website.</div>':'');
+
+    return `
+      <div class="form-field">
+        <label>${esc(h)}</label>
+        ${input}
+      </div>`;
+  }).join('')+
+  (activeSheet==='PreOrder'
+    ?'<div class="readonly-note">Sisa PO dan Status dihitung otomatis oleh rumus spreadsheet. Website hanya mengisi kolom input yang diizinkan.</div>'
+    :'')+
+  (activeSheet==='Master Stok'
+    ?'<div class="readonly-note">Stok dan Status merupakan kolom formula dan tidak dapat diedit dari website.</div>'
+    :'');
+
   $('modalBackdrop').classList.add('show');
 }
-function editRow(row){openEditor(row)}
-function deleteRow(row){if(!confirm('Hapus baris ini dari '+activeSheet+'? Penghapusan akan langsung diterapkan pada spreadsheet.'))return;write('delete',row,null)}
-function closeEditor(){$('modalBackdrop').classList.remove('show');editing=null}
-function saveEditor(){if(!editing)return;let d=sheet(activeSheet),rowIndex=editing.mode==='update'?(d.rowNumbers||[]).indexOf(editing.row):-1,values=editing.mode==='update'?(rowIndex>=0?(d.rows[rowIndex]||[]).slice():[]):Array(d.headers.length).fill('');$('modalBody').querySelectorAll('[data-col]').forEach(el=>{let i=Number(el.dataset.col);values[i]=el.type==='date'?dateSheetValue(el.value):el.value});if(activeSheet==='PreOrder'&&num(values[2])!==null&&num(values[5])!==null&&num(values[5])>num(values[2])){alert('Qty Diterima tidak boleh melebihi Qty Pesanan.');return}write(editing.mode,editing.row,values)}
-function write(operation,row,values){$('saveModal').disabled=true;let params=new URLSearchParams({action:'write',sheet:activeSheet,operation});if(row!==null&&row!==undefined)params.set('row',row);if(values)params.set('payload',encodeURIComponent(JSON.stringify({values})));jsonp(API_URL+'?'+params.toString(),res=>{ $('saveModal').disabled=false;if(!res?.success){notice(res?.message||'Gagal menyimpan perubahan.');return}closeEditor();fetchData();});}
-function exportCSV(){let d=sheet(activeSheet);if(!d.headers?.length)return;let quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let content=[d.headers,...filteredRows].map(r=>r.map(quote).join(',')).join('\r\n');let blob=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=activeSheet.toLowerCase().replace(/\s+/g,'-')+'.csv';a.click();URL.revokeObjectURL(url)}
-$('nav').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.page)showPage('overview');else if(b.dataset.sheet)showPage('table',b.dataset.sheet)});
-$('refresh').addEventListener('click',fetchData);$('fastPeriod').addEventListener('change',renderFastMoving);$('search').addEventListener('input',drawTable);$('statusFilter').addEventListener('change',drawTable);$('sortBy').addEventListener('change',drawTable);$('sortDir').addEventListener('change',drawTable);$('csv').addEventListener('click',exportCSV);$('addBtn').addEventListener('click',()=>openEditor());$('closeModal').addEventListener('click',closeEditor);$('cancelModal').addEventListener('click',closeEditor);$('saveModal').addEventListener('click',saveEditor);$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeEditor()});
-fetchData();setInterval(()=>{if(!document.hidden)fetchData()},SYNC_INTERVAL);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchData()});
+
+function editRow(row){
+  openEditor(row);
+}
+
+function deleteRow(row){
+  if(!confirm(
+    'Hapus baris ini dari '+activeSheet+
+    '? Penghapusan akan langsung diterapkan pada spreadsheet.'
+  ))return;
+
+  write('delete',row,null);
+}
+
+function closeEditor(){
+  $('modalBackdrop').classList.remove('show');
+  editing=null;
+}
+
+function saveEditor(){
+  if(!editing)return;
+
+  const d=sheet(activeSheet);
+
+  const rowIndex=editing.mode==='update'
+    ?(d.rowNumbers||[]).indexOf(editing.row)
+    :-1;
+
+  const values=editing.mode==='update'
+    ?(rowIndex>=0?(d.rows[rowIndex]||[]).slice():[])
+    :Array(d.headers.length).fill('');
+
+  $('modalBody').querySelectorAll('[data-col]').forEach(el=>{
+    const i=Number(el.dataset.col);
+    values[i]=el.type==='date'
+      ?dateSheetValue(el.value)
+      :el.value;
+  });
+
+  if(
+    activeSheet==='PreOrder'&&
+    num(values[2])!==null&&
+    num(values[5])!==null&&
+    num(values[5])>num(values[2])
+  ){
+    alert('Qty Diterima tidak boleh melebihi Qty Pesanan.');
+    return;
+  }
+
+  write(editing.mode,editing.row,values);
+}
+
+function write(operation,row,values){
+  $('saveModal').disabled=true;
+
+  const params=new URLSearchParams({
+    action:'write',
+    sheet:activeSheet,
+    operation
+  });
+
+  if(row!==null&&row!==undefined){
+    params.set('row',row);
+  }
+
+  if(values){
+    params.set(
+      'payload',
+      encodeURIComponent(JSON.stringify({values}))
+    );
+  }
+
+  jsonp(API_URL+'?'+params.toString(),res=>{
+    $('saveModal').disabled=false;
+
+    if(!res?.success){
+      notice(res?.message||'Gagal menyimpan perubahan.');
+      return;
+    }
+
+    closeEditor();
+    fetchData();
+  });
+}
+
+function exportCSV(){
+  const d=sheet(activeSheet);
+  if(!d.headers?.length)return;
+
+  const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+
+  const content=[
+    d.headers,
+    ...filteredRows
+  ].map(r=>r.map(quote).join(',')).join('\r\n');
+
+  const blob=new Blob(
+    ['\ufeff'+content],
+    {type:'text/csv;charset=utf-8;'}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download=activeSheet.toLowerCase().replace(/\s+/g,'-')+'.csv';
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+// Navigasi halaman.
+$('nav').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+
+  if(b.dataset.page){
+    showPage('overview');
+  }else if(b.dataset.sheet){
+    showPage('table',b.dataset.sheet);
+  }
+});
+
+// Tombol dan filter tabel.
+$('refresh').addEventListener('click',fetchData);
+$('fastPeriod').addEventListener('change',renderFastMoving);
+$('activityPeriod').addEventListener('change',drawActivityChart);
+$('search').addEventListener('input',drawTable);
+$('statusFilter').addEventListener('change',drawTable);
+$('sortBy').addEventListener('change',drawTable);
+$('sortDir').addEventListener('change',drawTable);
+$('csv').addEventListener('click',exportCSV);
+$('addBtn').addEventListener('click',()=>openEditor());
+
+// Filter riwayat.
+$('historySearch').addEventListener('input',renderHistory);
+$('historyType').addEventListener('change',renderHistory);
+$('historyPeriod').addEventListener('change',renderHistory);
+
+// Modal.
+$('closeModal').addEventListener('click',closeEditor);
+$('cancelModal').addEventListener('click',closeEditor);
+$('saveModal').addEventListener('click',saveEditor);
+
+$('modalBackdrop').addEventListener('click',e=>{
+  if(e.target===$('modalBackdrop'))closeEditor();
+});
+
+// Sinkronisasi awal dan otomatis.
+fetchData();
+
+setInterval(()=>{
+  if(!document.hidden)fetchData();
+},SYNC_INTERVAL);
+
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)fetchData();
+});
 </script>
-</body></html>
+</body>
+</html>

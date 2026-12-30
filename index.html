@@ -20,6 +20,12 @@
   --red:#fde9e8;--redText:#b24c46;
 }
 *{box-sizing:border-box}
+/* Scroll tetap aktif, scrollbar disembunyikan agar tampilan bersih. */
+*{scrollbar-width:none;scrollbar-color:var(--teal) var(--mint)}
+*::-webkit-scrollbar{width:0;height:0}
+*::-webkit-scrollbar-track{background:var(--mint)}
+*::-webkit-scrollbar-thumb{background:var(--teal2);border-radius:20px}
+*::-webkit-scrollbar-thumb:hover{background:var(--deep)}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}
 button,input,select,textarea{font:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}
@@ -65,10 +71,10 @@ button,input,select,textarea{font:inherit}
 .dash-card .panelhead h2{font-size:13px}
 .dash-content{padding:10px 12px}
 .dashboard-grid>.dash-card:nth-child(-n+3){grid-column:span 2}
-.dashboard-grid>.dash-card:nth-child(4){grid-column:span 3}
-.dashboard-grid>.dash-card:nth-child(5),.dashboard-grid>.dash-card:nth-child(6){grid-column:span 3}
-.dashboard-grid>.dash-card:nth-child(n+7){grid-column:1/-1}
-.rank-scroll{max-height:126px;overflow-y:auto;padding-right:4px}
+.dashboard-grid>.dash-card:nth-child(4){grid-column:span 4}
+.dashboard-grid>.chart-pair{grid-column:span 2;min-width:0}
+.dashboard-grid>.dash-card:nth-child(6){grid-column:1/-1}
+.rank-scroll{max-height:126px;overflow-y:auto;overflow-x:hidden;padding-right:4px;overscroll-behavior:contain}
 .rank-list{display:grid;gap:8px}
 .rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .rank-name{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -80,14 +86,14 @@ button,input,select,textarea{font:inherit}
 .pill.low{background:var(--yellow);color:var(--yellowText)}
 .pill.zero{background:var(--red);color:var(--redText)}
 .pill.pending{background:#e9f1ff;color:#45699d}
-.chart-pair{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px}
+.chart-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
 .chart-wrap{height:145px;position:relative}
 .chart-wrap.small{height:125px}
 .chart-filter{max-width:120px;padding:7px 9px;font-size:10px}
-.po-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid #edf3f1}
+.po-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 14px;border:1px solid #edf3f1;border-radius:10px;margin:7px 0;background:#fbfdfc}
 .po-row:last-child{border:0}
 .po-name{font-size:11px;font-weight:700}
-.po-detail{font-size:10px;color:var(--muted);margin-top:4px}
+.po-detail{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.55;white-space:normal}
 .empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:11px}
 .toolbar,.history-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .search,.control,.field{border:1px solid var(--line);background:#fbfdfc;border-radius:9px;padding:8px 10px;color:var(--ink);outline:none;font-size:11px}
@@ -95,7 +101,7 @@ button,input,select,textarea{font:inherit}
 .control{max-width:165px}
 .smallbtn{border:0;border-radius:9px;background:var(--teal);color:white;padding:9px 12px;cursor:pointer;font-size:10px;font-weight:700}
 .smallbtn.secondary{background:#eaf4f0;color:var(--teal)}
-.tablewrap{width:100%;overflow:auto;max-height:620px}
+.tablewrap{width:100%;overflow:auto;max-height:620px;overscroll-behavior:contain}
 table{width:100%;border-collapse:collapse;white-space:nowrap}
 th{background:#f6faf8;color:#718c87;font-size:9px;text-transform:uppercase;letter-spacing:.8px;text-align:left;padding:11px 13px;position:sticky;top:0;z-index:2}
 td{padding:11px 13px;border-top:1px solid #edf3f1;font-size:11px;color:#315452}
@@ -110,7 +116,7 @@ tbody tr:hover{background:#f9fcfa}
 .hidden{display:none!important}
 .row-actions{display:flex;gap:5px}
 .iconbtn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 8px;cursor:pointer;color:var(--teal);font-size:10px}
-.history-table{max-height:330px}
+.history-table{max-height:calc(100vh - 245px);min-height:260px}
 .history-type{display:inline-flex;border-radius:20px;padding:4px 8px;background:#e6f5ed;color:#26734f;font-size:9px;font-weight:700}
 .history-type.out{background:var(--yellow);color:var(--yellowText)}
 .history-type.po{background:#e9f1ff;color:#45699d}
@@ -126,6 +132,8 @@ tbody tr:hover{background:#f9fcfa}
 .readonly-note{grid-column:1/-1;background:#fff8e8;color:#8a681e;border-radius:9px;padding:10px;font-size:10px;line-height:1.5}
 .modal-actions{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
 @media(max-width:1050px){
+  .dashboard-grid>.dash-card:nth-child(4),.dashboard-grid>.chart-pair{grid-column:1/-1}
+  .chart-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
   .app{grid-template-columns:200px minmax(0,1fr)}
   .main{padding:17px}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -149,6 +157,7 @@ tbody tr:hover{background:#f9fcfa}
   .dashboard-grid>.dash-card:nth-child(n){grid-column:auto}
   .chart-pair{grid-template-columns:1fr}
   .chart-wrap{height:180px}
+  .history-table{max-height:65vh}
   .panelhead{align-items:flex-start;flex-direction:column}
   .toolbar,.history-toolbar{width:100%}
   .search{width:100%;min-width:0}
@@ -179,6 +188,7 @@ tbody tr:hover{background:#f9fcfa}
       <button data-sheet="Fast Moving"><span class="ico">↗</span>Fast Moving</button>
       <button data-sheet="PreOrder"><span class="ico">◷</span>PreOrder</button>
       <button data-sheet="PreOrder Masuk"><span class="ico">✓</span>PreOrder Masuk</button>
+      <button data-page="history"><span class="ico">◷</span>Riwayat Stok</button>
     </nav>
   </div>
 
@@ -269,35 +279,37 @@ tbody tr:hover{background:#f9fcfa}
       <div class="dash-content" id="poList"></div>
     </section>
 
-    <section class="dash-card">
-      <div class="panelhead">
-        <div><h2>Riwayat Aktivitas Stok</h2><div class="sub">Aktivitas transaksi dan perubahan Qty Diterima</div></div>
-        <div class="history-toolbar">
-          <input class="search" id="historySearch" type="search" placeholder="Cari nama barang...">
-          <select class="control" id="historyType">
-            <option value="">Semua aktivitas</option>
-            <option value="Stok Masuk">Stok Masuk</option>
-            <option value="Stok Keluar">Stok Keluar</option>
-            <option value="PreOrder Masuk">PreOrder Masuk</option>
-            <option value="Perubahan Qty Diterima">Perubahan Qty Diterima</option>
-          </select>
-          <select class="control" id="historyPeriod">
-            <option value="all">Semua tanggal</option>
-            <option value="week">7 hari terakhir</option>
-            <option value="month">1 bulan terakhir</option>
-          </select>
-        </div>
-      </div>
-      <div class="tablewrap history-table">
-        <table>
-          <thead><tr><th>Tanggal</th><th>Jenis Aktivitas</th><th>Nama Barang</th><th>Jumlah / Perubahan</th><th>Lokasi</th><th>Keterangan</th><th>Sumber</th></tr></thead>
-          <tbody id="historyBody"></tbody>
-        </table>
-        <div class="empty" id="historyEmpty" hidden>Tidak ada riwayat aktivitas.</div>
-      </div>
-      <div class="footer"><span id="historyCount">0 aktivitas</span><span>Riwayat hanya-baca</span></div>
-    </section>
   </div>
+</section>
+
+
+<section id="historyPage" class="panel hidden">
+  <div class="panelhead">
+    <div><h2>Riwayat Aktivitas Stok</h2><div class="sub">Seluruh transaksi dan perubahan Qty Diterima · hanya-baca</div></div>
+    <div class="history-toolbar">
+      <input class="search" id="historySearch" type="search" placeholder="Cari nama barang...">
+      <select class="control" id="historyType">
+        <option value="">Semua aktivitas</option>
+        <option value="Stok Masuk">Stok Masuk</option>
+        <option value="Stok Keluar">Stok Keluar</option>
+        <option value="PreOrder Masuk">PreOrder Masuk</option>
+        <option value="Perubahan Qty Diterima">Perubahan Qty Diterima</option>
+      </select>
+      <select class="control" id="historyPeriod">
+        <option value="all">Semua tanggal</option>
+        <option value="week">7 hari terakhir</option>
+        <option value="month">1 bulan terakhir</option>
+      </select>
+    </div>
+  </div>
+  <div class="tablewrap history-table">
+    <table>
+      <thead><tr><th>Tanggal</th><th>Jenis Aktivitas</th><th>Nama Barang</th><th>Jumlah / Perubahan</th><th>Lokasi</th><th>Keterangan</th><th>Sumber</th></tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    <div class="empty" id="historyEmpty" hidden>Tidak ada riwayat aktivitas.</div>
+  </div>
+  <div class="footer"><span id="historyCount">0 aktivitas</span><span>Riwayat hanya-baca · tidak mengubah spreadsheet</span></div>
 </section>
 
 <section id="tablePage" class="panel hidden">
@@ -663,14 +675,14 @@ function renderFastMoving(){
   }))
   .filter(x=>x.value>0)
   .sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name,'id'))
-  .slice(0,3);
+  .slice(0,8);
 
   const label=period==='all'
     ?'semua tanggal sebelumnya'
     :`${period} bulan terakhir`;
 
   $('fastSubtitle').textContent=
-    `3 barang dengan aktivitas transaksi tertinggi · ${label}`;
+    `Hingga 8 barang dengan aktivitas transaksi tertinggi · ${label}`;
 
   renderRank('fastList',fast,x=>x.value,'aktivitas',false);
 }
@@ -690,17 +702,17 @@ function renderOverview(){
 
   renderRank(
     'topStock',
-    [...m].sort((a,b)=>b.stock-a.stock),
+    [...m].filter(x=>x.stock>=10).sort((a,b)=>b.stock-a.stock),
     x=>x.stock
   );
 
   renderRank(
     'lowList',
-    [...low].sort((a,b)=>a.stock-b.stock),
+    [...m].filter(x=>x.stock>0&&x.stock<10).sort((a,b)=>a.stock-b.stock),
     x=>x.stock
   );
 
-  renderRank('zeroList',zero,x=>x.stock);
+  renderRank('zeroList',m.filter(x=>x.stock===0),x=>x.stock);
 
   renderFastMoving();
 
@@ -724,14 +736,15 @@ function renderOverview(){
     (x.remaining===null||x.remaining>0)
   );
 
+  const visiblePO=active.slice(0,5);
   $('poCount').textContent=active.length+' PO aktif';
 
-  $('poList').innerHTML=active.length
-    ?active.map(x=>`
+  $('poList').innerHTML=visiblePO.length
+    ?visiblePO.map(x=>`
       <div class="po-row">
         <div>
           <div class="po-name">${esc(x.name)}</div>
-          <div class="po-detail">${esc(x.status)} · Diterima ${fmt(x.received)} dari ${fmt(x.ordered)}</div>
+          <div class="po-detail">${esc(x.status)} · Qty pesanan ${fmt(x.ordered)} pcs · Sudah diterima ${fmt(x.received)} pcs · Sisa ${x.remaining===null?"belum dihitung":fmt(x.remaining)+" pcs"}</div>
         </div>
         <span class="pill pending">${x.remaining===null?'Proses':fmt(x.remaining)+' sisa'}</span>
       </div>`).join('')
@@ -976,17 +989,19 @@ function showPage(page,sheetName){
   if(sheetName)activeSheet=sheetName;
 
   $('overviewPage').classList.toggle('hidden',page!=='overview');
+  $('historyPage').classList.toggle('hidden',page!=='history');
   $('tablePage').classList.toggle('hidden',page!=='table');
+  if(page==='history')renderHistory();
 
   $('pageTitle').textContent=
-    page==='overview'?'Inventory Overview':TITLES[activeSheet];
+    page==='overview'?'Inventory Overview':page==='history'?'Riwayat Stok':TITLES[activeSheet];
 
   document.querySelectorAll('#nav button').forEach(b=>{
     b.classList.toggle(
       'active',
-      page==='overview'
-        ?b.dataset.page==='overview'
-        :b.dataset.sheet===activeSheet
+      page==='table'
+        ?b.dataset.sheet===activeSheet
+        :b.dataset.page===page
     );
   });
 
